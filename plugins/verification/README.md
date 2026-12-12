@@ -128,6 +128,14 @@ Generate per repo with the [verification-cockpit skill](../../.agents/skills/ver
 | `verify` | confirm `[y/N]` in pane | `pnpm test`, `cargo test`, `pnpm build` |
 | `mutate` | blocked unless `av --launch-mutate` | `pnpm install`, migrations, deploy |
 
+## Live run after green
+
+Green checks show that the work matches its spec. They do not show that the spec matches the world it runs in. After `av` and `at` are green, run the change live in the real environment, against real data and the real host, before you call it done. If the live run misses, fix the spec or model the checks were written against, not only the code.
+
+The live run uses the same launch tiers. A `monitor` or `watch` pane starts on its own, a `verify` run asks `[y/N]`, and a `mutate` run that changes state stays blocked unless you pass `av --launch-mutate`.
+
+Source: L. Marom and M. J. Buehler, "FormalGen: Agentic formalization and verification of physical mechanisms for compositional design" (2026).
+
 ## Refresh tmux binds
 
 ```bash
